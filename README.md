@@ -29,6 +29,21 @@ tests/PosApp.Core.Tests
 
 Later: receipt and kitchen printers, card terminal integration, stock control, cloud sync.
 
+## Your data
+
+Everything lives in one SQLite file at `%LocalAppData%\PosApp\pos.db`. Back it up by copying it, or open it in [DB Browser for SQLite](https://sqlitebrowser.org/) to query it directly. Table and column names are plain English and statuses are stored as words (`Paid`, `Card`, `Void`).
+
+| Table | What's in it |
+|---|---|
+| `Staff` | Names, roles, hashed PINs |
+| `Categories`, `Products` | The menu |
+| `Tabs` | Each open or closed tab |
+| `TabLines` | Every item rung up, including voided ones (with who voided it and why) |
+| `Payments` | Cash and card payments against tabs |
+| `AuditEvents` | Sign-ins, voids, discounts, cash drawer opens |
+
+A fresh install is seeded with a demo bar menu. Demo PINs: Manager `1234`, Bartender `1111`.
+
 ## Running
 
 Requires the .NET 10 SDK on Windows.
