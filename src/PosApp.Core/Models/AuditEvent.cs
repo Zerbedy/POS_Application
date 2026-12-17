@@ -3,7 +3,9 @@ namespace PosApp.Core.Models;
 public enum AuditType
 {
     SignIn,
+    SignInFailed,
     SignOut,
+    StaffCreated,
     Void,
     Discount,
     DrawerOpened,
@@ -17,7 +19,8 @@ public class AuditEvent
     public DateTime At { get; set; }
     public AuditType Type { get; set; }
 
-    public int StaffId { get; set; }
+    // Empty only when nobody is known, e.g. a wrong PIN.
+    public int? StaffId { get; set; }
     public Staff? Staff { get; set; }
 
     public int? TabId { get; set; }

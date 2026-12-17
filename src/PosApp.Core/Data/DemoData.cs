@@ -3,14 +3,18 @@ using PosApp.Core.Security;
 
 namespace PosApp.Core.Data;
 
+// Development builds only. These PINs are public (they're in the source),
+// which is why they skip PinRules and why release builds never seed them.
 public static class DemoData
 {
+    public const string AdminPin = "000000";
     public const string ManagerPin = "1234";
     public const string BartenderPin = "1111";
 
     public static void Seed(PosDbContext db)
     {
         db.Staff.AddRange(
+            new Staff { Name = "Admin", Role = StaffRole.Admin, PinHash = PinHasher.Hash(AdminPin) },
             new Staff { Name = "Manager", Role = StaffRole.Manager, PinHash = PinHasher.Hash(ManagerPin) },
             new Staff { Name = "Sam", Role = StaffRole.Bartender, PinHash = PinHasher.Hash(BartenderPin) });
 

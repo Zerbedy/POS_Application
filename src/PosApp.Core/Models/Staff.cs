@@ -3,7 +3,10 @@ namespace PosApp.Core.Models;
 public enum StaffRole
 {
     Bartender,
-    Manager
+    Manager,
+
+    // Owner-level access: staff, menu, settings and all data.
+    Admin
 }
 
 public class Staff

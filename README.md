@@ -42,7 +42,9 @@ Everything lives in one SQLite file at `%LocalAppData%\PosApp\pos.db`. Back it u
 | `Payments` | Cash and card payments against tabs |
 | `AuditEvents` | Sign-ins, voids, discounts, cash drawer opens |
 
-A fresh install is seeded with a demo bar menu. Demo PINs: Manager `1234`, Bartender `1111`.
+Development builds use a separate `pos-dev.db` seeded with a demo bar menu and known PINs: Admin `000000`, Manager `1234`, Bartender `1111`. Release builds start empty and ask the owner to create an admin on first run.
+
+Progress, decisions and next steps are in [docs/PROJECT_NOTES.md](docs/PROJECT_NOTES.md).
 
 ## Running
 
