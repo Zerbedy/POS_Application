@@ -1,7 +1,7 @@
 <Solution>
   <Folder Name="/src/">
-    <Project Path="src/PosApp.Core/PosApp.Core.csproj" />
     <Project Path="src/PosApp/PosApp.csproj" />
+    <Project Path="src/PosApp.Core/PosApp.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/PosApp.Core.Tests/PosApp.Core.Tests.csproj" />
