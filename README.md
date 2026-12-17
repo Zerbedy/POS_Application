@@ -20,10 +20,11 @@ tests/PosApp.Core.Tests
 
 ## Roadmap (v1)
 
-- [ ] Staff PIN login
-- [ ] Menu with categories and product buttons
-- [ ] Open tabs, add and void items
-- [ ] Take payment (cash / card recorded)
+- [x] Staff PIN login
+- [x] Menu with categories and product buttons
+- [x] Open tabs, add and void items
+- [x] Take payment (cash / card recorded)
+- [x] Dark and light themes
 - [ ] End-of-shift cash-up
 - [ ] Audit trail: voids, discounts and drawer opens per staff member, shortages per shift
 

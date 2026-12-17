@@ -9,10 +9,17 @@ Update this at the end of every work session so anyone (including Claude) can pi
 
 ## Where we are right now
 
-**Current step:** Data layer and admin sign-in are done. No screens yet: running the app shows an empty window.
+**Current step:** The sign-in and order screens work end to end. Sign in, tap drinks onto a tab, void an item with a reason, and pay by cash (with change) or card. The app is dark by default, with a light theme one tap away.
 
-**Next step:** Build the sign-in screen (big number pad) and the main order screen.
-Still to decide: dark or light theme.
+**Next step:** Pick from the version 1 list below. Suggested order:
+1. **First-run setup screen.** A release build has no staff and can't be signed into until this exists.
+2. **Manager approval for voids.** A bartender's void needs a manager PIN.
+3. **Shifts and cash-up.** This is the feature that makes the app stand out.
+
+**Known gaps:**
+- Each tap adds its own line, so a round of 5 lagers shows 5 lines.
+- Card always pays the full balance. Splits work by taking part in cash first.
+- Empty tabs can't be cancelled or renamed yet.
 
 ---
 
@@ -43,6 +50,22 @@ What should make it stand out: the **cash story**. Every void, discount and draw
 | PIN-only sign-in | Fastest at a busy bar. PINs therefore must be unique. |
 | PINs hashed (PBKDF2), not stored | Someone opening the database file can't read PINs. |
 | Card payments recorded only | Use a separate card machine for now. Integration comes later. |
+| MVVM with CommunityToolkit.Mvvm | Screens (XAML) only display. What happens on a tap lives in view models, and business rules live in Core services. This is the standard WPF pattern and keeps the logic testable. |
+| Dark theme by default, light available | Dark is easier on the eyes in a dim bar. Colours live in `Themes/Dark.xaml` and `Themes/Light.xaml` with identical keys. `ThemeManager` swaps them while the app runs. |
+| Theme saved per till, not in the database | A bar till might run dark while the office PC runs light. Saved in `%LocalAppData%\PosApp\settings.json`. |
+| Money in the computer's regional format | Shows R128,00 on a South African PC and £ in the UK, with no hard-coded currency. |
+| Tapping a product with no tab open starts one | Makes a quick sale two taps: product, then Cash or Card. |
+
+### How the screens are built
+
+| Where | What |
+|---|---|
+| `src/PosApp/Themes/` | `Dark.xaml` and `Light.xaml` hold the colours. `Controls.xaml` holds the button, list and dialog styles. |
+| `src/PosApp/Views/` | The screens: `SignInView` (number pad) and `OrderView` (tabs, menu, current tab, dialogs). |
+| `src/PosApp/ViewModels/` | What each screen does. `MainViewModel` handles the top bar and switching screens. |
+| `src/PosApp/Services/` | `ThemeManager` and `DeviceSettings`. |
+
+To add a theme colour, add the same key to both `Dark.xaml` and `Light.xaml`, then use it with `{DynamicResource KeyName}`.
 
 ### Admin access
 
@@ -81,18 +104,32 @@ The database is created with `EnsureCreated()` on startup. If you change a model
 - `TabService`: open a tab, add items, void items (audited), take cash, card or split payments with change. A tab closes automatically when fully paid.
 - `StaffService`: PIN sign-in with lockout, first-run admin setup, and admins adding staff with PIN rules.
 - Demo bar menu (beer, cider, spirits, wine, soft drinks, food) seeded in development builds.
-- 22 unit tests, all passing.
+- Admin role, first-run admin logic, PIN rules and lockout. Development admin PIN `000000`.
+- Moved PosApp to the top of the solution so Visual Studio starts the right project.
+- **Sign-in screen:** big number pad. It also works with a keyboard (digits, Backspace, Esc, Enter). Development builds show the demo PINs at the bottom.
+- **Order screen:**
+  - open tabs on the left, plus a New tab button;
+  - coloured category pills and product buttons in the middle;
+  - the current tab on the right, with a To pay total and Cash and Card buttons.
+- **Voids:** tap an item, then Void item, then pick a reason. The item stays visible, crossed out with the reason.
+- **Cash:** quick amounts (Exact plus the next round notes) or a keypad. It shows change due.
+- **Theme:** the toggle in the top bar switches dark and light and is remembered.
+- Clicked through the whole flow in the running app and checked screenshots. 30 unit tests, all passing.
 
 ---
 
 ## To do
 
 ### Version 1
-- [ ] Sign-in screen (number pad)
+- [x] Sign-in screen (number pad)
 - [ ] First-run setup screen (create the admin)
-- [ ] Main order screen: categories, product buttons, current tab, Cash and Card buttons
-- [ ] Open tabs list: switch between tabs
-- [ ] Payment screen: amount tendered, change due
+- [x] Main order screen: categories, product buttons, current tab, Cash and Card buttons
+- [x] Open tabs list: switch between tabs
+- [x] Payment screen: amount tendered, change due
+- [ ] Settings screen (admin): move the theme choice there, along with venue name etc.
+- [ ] Quantity: group repeated taps into one line ("5 × Draught Lager")
+- [ ] Rename or cancel a tab
+- [ ] Split card payments (enter an amount)
 - [ ] Manager approval for voids (manager enters PIN)
 - [ ] Discounts (audited)
 - [ ] Shifts and cash-up: opening float, counted cash, shortage or overage per shift
@@ -110,7 +147,7 @@ The database is created with `EnsureCreated()` on startup. If you change a model
 
 ## How to pick up again
 
-1. Open `PosApplication.slnx` in Visual Studio, or run `dotnet build` in this folder.
+1. Open `PosApplication.slnx` in Visual Studio (not the folder). **PosApp** must be the startup project: right-click it and choose Set as Startup Project. Press F5.
 2. Read **Where we are right now** at the top of this file.
 3. Run `dotnet test` to confirm everything still passes.
 4. If working with Claude Code, it reads `CLAUDE.md` automatically, which points it here.

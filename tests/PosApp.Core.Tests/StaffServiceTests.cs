@@ -26,6 +26,16 @@ public class StaffServiceTests : IDisposable
     }
 
     [Fact]
+    public void SignOut_is_recorded()
+    {
+        var sam = _staff.SignIn(DemoData.BartenderPin).Staff!;
+
+        _staff.SignOut(sam);
+
+        Assert.Contains(_test.Db.AuditEvents, a => a.Type == AuditType.SignOut && a.StaffId == sam.Id);
+    }
+
+    [Fact]
     public void Dev_admin_pin_signs_in_as_admin()
     {
         var result = _staff.SignIn(DemoData.AdminPin);

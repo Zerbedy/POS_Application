@@ -3,10 +3,60 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:PosApp"
+        xmlns:vm="clr-namespace:PosApp.ViewModels"
+        xmlns:views="clr-namespace:PosApp.Views"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        d:DataContext="{d:DesignInstance vm:MainViewModel}"
+        Title="POS"
+        WindowState="Maximized"
+        Width="1366" Height="768" MinWidth="1024" MinHeight="700"
+        Background="{DynamicResource BgBrush}"
+        Foreground="{DynamicResource TextBrush}"
+        FontFamily="Segoe UI Variable Text, Segoe UI"
+        FontSize="16"
+        UseLayoutRounding="True"
+        Stylus.IsPressAndHoldEnabled="False"
+        ManipulationBoundaryFeedback="OnManipulationBoundaryFeedback">
+    <Window.Resources>
+        <!-- Which screen to show for each view model -->
+        <DataTemplate DataType="{x:Type vm:SignInViewModel}">
+            <views:SignInView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:OrderViewModel}">
+            <views:OrderView />
+        </DataTemplate>
+    </Window.Resources>
 
-    </Grid>
+    <DockPanel>
+        <!-- Top bar -->
+        <Border DockPanel.Dock="Top" Height="64" Padding="20,0,12,0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Time}" FontSize="17" VerticalAlignment="Center" Margin="0,0,12,0" />
+                    <Button Style="{StaticResource QuietButton}" Command="{Binding ToggleThemeCommand}"
+                            ToolTip="Switch between dark and light">
+                        <TextBlock Style="{StaticResource Icon}" Text="&#xE706;" FontSize="20" />
+                    </Button>
+                    <Button Style="{StaticResource QuietButton}" Command="{Binding SignOutCommand}"
+                            Visibility="{Binding IsSignedIn, Converter={StaticResource Visible}}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Icon}" Text="&#xE7E8;" Margin="0,0,8,0" />
+                            <TextBlock Text="Sign out" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="12" Height="12" Margin="0,0,10,0" Fill="{DynamicResource AccentBrush}" />
+                    <TextBlock Text="POS" FontSize="20" FontWeight="Bold" />
+                    <TextBlock Text="{Binding StaffLabel}" Margin="24,0,0,0" FontSize="17" VerticalAlignment="Center"
+                               Foreground="{DynamicResource MutedBrush}" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <ContentControl Content="{Binding CurrentView}" Focusable="False" />
+    </DockPanel>
 </Window>

@@ -18,6 +18,14 @@ public class TabService(PosDbContext db, TimeProvider clock)
             .OrderBy(t => t.OpenedAt)
             .ToList();
 
+    // "Tab 1", "Tab 2"... counting from the start of today.
+    public string NextTabName()
+    {
+        var today = Now.Date;
+        var openedToday = db.Tabs.Count(t => t.OpenedAt >= today);
+        return $"Tab {openedToday + 1}";
+    }
+
     public Tab OpenTab(string name, Staff staff)
     {
         var tab = new Tab { Name = name, OpenedById = staff.Id, OpenedAt = Now };

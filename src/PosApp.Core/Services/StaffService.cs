@@ -60,6 +60,12 @@ public class StaffService(PosDbContext db, TimeProvider clock)
         return new SignInResult(SignInStatus.Success, staff);
     }
 
+    public void SignOut(Staff staff)
+    {
+        Audit(AuditType.SignOut, staff.Id, null);
+        db.SaveChanges();
+    }
+
     // First-run only. After that, admins add staff through CreateStaff.
     public Staff CreateFirstAdmin(string name, string pin)
     {
